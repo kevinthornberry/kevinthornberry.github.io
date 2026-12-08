@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilmCrew</title>
+<meta name="description" content="Help with FilmCrew: joining a crew, swapping clips, editing and exporting.">
+<style>
+:root{--bg:#ffffff;--fg:#1d1d1f;--muted:#6e6e73;--accent:#e5322d;--card:#f5f5f7;--line:#e3e3e8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b0b0c;--fg:#f5f5f7;--muted:#a1a1a6;--accent:#ff5a52;--card:#1c1c1e;--line:#2c2c2e}}
+:root[data-theme="dark"]{--bg:#0b0b0c;--fg:#f5f5f7;--muted:#a1a1a6;--accent:#ff5a52;--card:#1c1c1e;--line:#2c2c2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.brand{font-weight:700;font-size:20px}
+h1{font-size:32px;line-height:1.2;margin:0 0 6px}
+h2{font-size:20px;margin:32px 0 8px}
+p,li{color:var(--fg)}
+.muted{color:var(--muted);font-size:15px}
+.card{background:var(--card);border-radius:14px;padding:16px 18px;margin:16px 0}
+a{color:var(--accent)}
+nav{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+nav a{margin-right:16px}
+ul{padding-left:22px}
+</style>
+</head>
+<body>
+<main>
+<header><span class="dot" aria-hidden="true"></span><span class="brand">FilmCrew</span></header>
+
+<h1>Support</h1>
+<p>FilmCrew turns a group of phones into one multi-camera film crew: everyone records, every clip reaches everyone, and you edit all the angles together.</p>
+<div class="card">Need help, found a bug, or want to report something? Email <a href="mailto:filmy-gleams.2b@icloud.com">filmy-gleams.2b@icloud.com</a>. Please include your phone model and what you were doing.</div>
+<h2>Getting started</h2>
+<ul>
+<li><strong>Make a crew:</strong> tap the crew chip at the top of the camera, then <em>Create crew</em>. Show the QR code to friends.</li>
+<li><strong>Join a crew:</strong> tap the crew chip, then <em>Scan a crew's code</em> (or scan it with your phone's camera).</li>
+<li><strong>Record:</strong> tap the red button. Clips recorded in the last hour swap automatically with everyone nearby.</li>
+<li><strong>Edit:</strong> turn your phone sideways. Tap an angle to cut to it, tap its speaker to take its sound, set START and END, then tap <em>Export</em>.</li>
+</ul>
+<h2>Clips aren't arriving</h2>
+<ul>
+<li>Everyone needs FilmCrew open, and to be in the same crew (or all in Open mode).</li>
+<li>Allow FilmCrew to use the local network: Settings → FilmCrew → Local Network.</li>
+<li>iPhones find each other on their own, even with no Wi-Fi. Android phones need to be on the same Wi-Fi, or on one Android phone's hotspot (Crew screen → <em>Start a hotspot here</em>).</li>
+<li>Clips are shared for one hour after they're recorded.</li>
+<li>If the Crew screen says someone has an older or newer FilmCrew, update the app on both phones.</li>
+</ul>
+<h2>Blocking and reporting</h2>
+<p>To block someone, open the clip list, tap <em>…</em> on one of their clips and choose <em>Block this person</em> (or long-press them in the Crew screen's Nearby list on Android). Their clips are deleted from your phone, new ones won't arrive, and your clips stop going to them. Unblock them from the Crew screen.</p>
+<p>To report a clip, choose <em>Report clip…</em> in the same menu. Your email app opens a message to us with the clip's details.</p>
+<h2>Privacy</h2>
+<p>There are no accounts and no servers: your clips only ever go directly to nearby phones. See the <a href="privacy.html">Privacy Policy</a>.</p>
+
+<nav><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav>
+</main>
+</body>
+</html>
