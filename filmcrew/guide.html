@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilmCrew Guide</title>
+<meta name="description" content="How to use FilmCrew: make or join a crew, film together, edit every angle and export your video.">
+<style>
+:root{--bg:#ffffff;--fg:#1d1d1f;--muted:#6e6e73;--accent:#e5322d;--card:#f5f5f7;--line:#e3e3e8;--pin:#e5322d;--pinfg:#fff;--shadow:0 10px 30px rgba(0,0,0,.12)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b0b0c;--fg:#f5f5f7;--muted:#a1a1a6;--accent:#ff5a52;--card:#1c1c1e;--line:#2c2c2e;--pin:#ff5a52;--shadow:0 10px 30px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#0b0b0c;--fg:#f5f5f7;--muted:#a1a1a6;--accent:#ff5a52;--card:#1c1c1e;--line:#2c2c2e;--pin:#ff5a52;--shadow:0 10px 30px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.brand{font-weight:700;font-size:20px}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px}
+h2{font-size:24px;margin:56px 0 6px;display:flex;align-items:center;gap:12px}
+h2 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-size:17px;display:grid;place-items:center}
+h3{font-size:18px;margin:24px 0 6px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 20px}
+.muted{color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.toc a{display:block;padding:6px 12px;border-radius:999px;background:var(--card);text-decoration:none;color:var(--fg);font-size:15px}
+.card{background:var(--card);border-radius:14px;padding:16px 18px;margin:16px 0}
+.tip{border-left:4px solid var(--accent)}
+.row{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:start;margin:20px 0}
+.row.two{grid-template-columns:repeat(2,minmax(0,280px));justify-content:start}
+.row.narrow{grid-template-columns:minmax(0,220px) 1fr}
+@media (max-width:640px){.row,.row.two,.row.narrow{grid-template-columns:1fr}.row figure{max-width:300px;margin-inline:auto}}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center}
+.shot{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:#000}
+.shot.wide{border-radius:16px}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--pin);color:var(--pinfg);font:700 14px/26px -apple-system,BlinkMacSystemFont,sans-serif;text-align:center;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 2px 6px rgba(0,0,0,.4)}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding-left:38px;margin:0 0 12px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--pin);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+ul{padding-left:22px}
+li{margin:4px 0}
+kbd{font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+
+/* Rendered phone screens */
+.phone{position:relative;aspect-ratio:9/19.5;border-radius:34px;overflow:hidden;background:#000;box-shadow:var(--shadow);color:#fff;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.phone svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.phone .chip{position:absolute;top:7%;left:5%;display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:rgba(40,40,40,.55);backdrop-filter:blur(8px);font-size:10.5px;font-weight:600;white-space:nowrap}
+.phone .chip i{width:7px;height:7px;border-radius:50%;background:#34c759;display:block}
+.phone .chip span{font-weight:400;opacity:.7}
+.phone .rec{position:absolute;top:7%;right:5%;padding:5px 7px;border-radius:999px;background:rgba(0,0,0,.5);color:#ff453a;font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.phone .zoom{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.45);font-size:11px;font-weight:600;display:grid;place-items:center}
+.phone .bar{position:absolute;bottom:4.5%;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}
+.phone .thumb{position:relative;width:38px;height:51px;border-radius:7px;border:1px solid rgba(255,255,255,.6);background:linear-gradient(160deg,#8fb3d9,#5e7d4f 60%,#3d4a2c)}
+.phone .thumb b{position:absolute;top:-7px;right:-8px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#ff3b30;font-size:10px;line-height:17px;text-align:center}
+.phone .shutter{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ff3b30 0 38%,rgba(255,255,255,.9) 38% 100%);-webkit-mask:radial-gradient(circle,#000 0 27px,transparent 27px 28px,#000 28px);mask:radial-gradient(circle,#000 0 27px,transparent 27px 28px,#000 28px)}
+.phone .shutter::after{content:"";width:24px;height:24px;border-radius:6px;background:#ff3b30}
+.phone .shutter.idle{background:rgba(255,255,255,.9)}
+.phone .shutter.idle::after{width:50px;height:50px;border-radius:50%}
+.phone .flip{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center}
+.phone .hint{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.45);font-size:10.5px;white-space:nowrap}
+.phone .banner{position:absolute;top:13.5%;left:50%;transform:translateX(-50%);padding:6px 10px;border-radius:999px;background:rgba(30,30,30,.72);backdrop-filter:blur(8px);border:1px solid rgba(99,230,190,.6);font-size:11px;display:flex;gap:8px;align-items:center;white-space:nowrap;line-height:1.25}
+.phone .banner .av{width:16px;height:23px;border-radius:3px;border:1.5px solid #63e6be;background:linear-gradient(160deg,#c9a46b,#6b8e4e)}
+.phone .banner .dl{width:15px;height:15px;border-radius:50%;background:#63e6be;color:#000;font-size:10px;line-height:15px;text-align:center;font-weight:700}
+/* sheet */
+.sheet{position:absolute;inset:6% 0 0;background:#1c1c1e;border-radius:22px 22px 0 0;padding:0 14px;font-size:13px}
+.sheet .top{display:flex;justify-content:center;position:relative;padding:14px 0 12px;font-weight:600;font-size:14px;border-bottom:1px solid #2c2c2e;margin:0 -14px 12px}
+.sheet .top em{position:absolute;right:14px;font-style:normal;font-weight:600;color:#fff;background:#2c2c2e;border-radius:999px;padding:2px 10px;top:11px}
+.sheet .lbl{color:#8e8e93;font-size:11px;text-transform:none;margin:14px 4px 6px;font-weight:600}
+.sheet .grp{background:#2c2c2e;border-radius:12px}
+.sheet .cell{padding:11px 14px;border-bottom:1px solid #3a3a3c}
+.sheet .cell:last-child{border-bottom:0}
+.sheet .ph{color:#636366}
+.sheet .blue{color:#0a84ff}
+.sheet .seg{display:flex;background:#3a3a3c;border-radius:9px;padding:2px;margin:10px}
+.sheet .seg span{flex:1;text-align:center;padding:5px 0;border-radius:7px;font-size:12px}
+.sheet .seg span.on{background:#636366}
+/* scanner */
+.scan{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#4a4a4a,#111 75%)}
+.scan .frame{position:absolute;left:50%;top:44%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:18px;
+  background:linear-gradient(#fff,#fff) top left/26px 4px no-repeat,linear-gradient(#fff,#fff) top left/4px 26px no-repeat,
+  linear-gradient(#fff,#fff) top right/26px 4px no-repeat,linear-gradient(#fff,#fff) top right/4px 26px no-repeat,
+  linear-gradient(#fff,#fff) bottom left/26px 4px no-repeat,linear-gradient(#fff,#fff) bottom left/4px 26px no-repeat,
+  linear-gradient(#fff,#fff) bottom right/26px 4px no-repeat,linear-gradient(#fff,#fff) bottom right/4px 26px no-repeat}
+.scan .other{position:absolute;left:50%;top:44%;width:44%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-6deg);background:#fff;border-radius:8px;padding:8px}
+.scan .other svg{width:100%;height:100%;display:block}
+.scan .msg{position:absolute;bottom:14%;left:0;right:0;text-align:center;font-size:13px;font-weight:700}
+.scan .cancel{position:absolute;bottom:7%;left:0;right:0;text-align:center;font-size:14px;font-weight:700}
+/* turn sideways */
+.turn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;padding:18px;background:var(--card);border-radius:14px}
+.turn .p{width:44px;height:84px;border:3px solid var(--fg);border-radius:10px;position:relative}
+.turn .l{width:84px;height:44px;border:3px solid var(--fg);border-radius:10px}
+.turn .arrow{font-size:28px;color:var(--accent)}
+nav{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+nav a{margin-right:16px}
+</style>
+</head>
+<body>
+<main>
+<header><span class="dot" aria-hidden="true"></span><span class="brand">FilmCrew</span></header>
+
+<h1>How to use FilmCrew</h1>
+<p class="lede">Everyone films on their own phone. Every clip reaches everyone else's phone. Then anyone can turn sideways and cut all the angles into one video.</p>
+<ul class="toc">
+  <li><a href="#start">1 · Before you start</a></li>
+  <li><a href="#crew">2 · Make or join a crew</a></li>
+  <li><a href="#shoot">3 · Film</a></li>
+  <li><a href="#edit">4 · Edit</a></li>
+  <li><a href="#export">5 · Export</a></li>
+  <li><a href="#tips">Tips</a></li>
+</ul>
+
+<!-- 1 -->
+<h2 id="start"><span class="n">1</span>Before you start</h2>
+<ul>
+  <li>Everyone who's filming installs FilmCrew and opens it.</li>
+  <li>Allow the <strong>camera</strong>, <strong>microphone</strong> and <strong>local network</strong> when asked. Local network is how phones find each other, so clips can't swap without it.</li>
+  <li>Tap the crew chip at the top of the camera and type your name. It's what the others see on your clips.</li>
+</ul>
+<div class="card tip">No internet is needed. iPhones connect to each other directly, even in a field with no signal. Android phones need to share a Wi-Fi network, or one of them can start a hotspot (see <a href="#tips">Tips</a>).</div>
+
+<!-- 2 -->
+<h2 id="crew"><span class="n">2</span>Make or join a crew</h2>
+<p>A crew is the group of phones that swap clips. One person makes it; everyone else scans its code.</p>
+
+<div class="row two">
+  <figure>
+    <div class="phone" role="img" aria-label="Crew screen before joining a crew, with Create crew and Scan a crew's code">
+      <div class="scene" style="position:absolute;inset:0;background:linear-gradient(#5a7690,#30402c)"></div>
+      <div class="sheet">
+        <div class="top">Crew <em>Done</em></div>
+        <div class="lbl">Your name</div>
+        <div class="grp"><div class="cell">Sam</div></div>
+        <div class="lbl">Start a crew</div>
+        <div class="grp"><div class="cell ph">Sam's crew</div><div class="cell blue">Create crew</div></div>
+        <div class="lbl">Or join one</div>
+        <div class="grp"><div class="cell blue">⌗&nbsp; Scan a crew's code</div></div>
+        <div class="lbl">Sharing</div>
+        <div class="grp"><div class="seg"><span class="on">Crew</span><span>Open</span><span>Off</span></div></div>
+      </div>
+      <span class="pin" style="left:88%;top:43.8%">A</span>
+      <span class="pin" style="left:88%;top:56.8%">B</span>
+    </div>
+    <figcaption>The Crew screen, before you're in a crew</figcaption>
+  </figure>
+  <figure>
+    <div class="shot">
+      <img src="guide/crew.jpg" width="660" height="1434" alt="Crew screen showing the crew's QR code, Send invite link, Scan a crew's code and the Sharing setting" loading="lazy">
+      <span class="pin" style="left:16%;top:42%">1</span>
+      <span class="pin" style="left:22%;top:65%">2</span>
+      <span class="pin" style="left:8%;top:79%">3</span>
+      <span class="pin" style="left:8%;top:93%">4</span>
+    </div>
+    <figcaption>Once you're in a crew</figcaption>
+  </figure>
+</div>
+
+<h3>To make a crew</h3>
+<ol class="steps">
+  <li>Tap the crew chip at the top of the camera screen. <span class="muted">(A)</span> Give the crew a name if you like, then tap <strong>Create crew</strong>.</li>
+  <li>Your crew's QR code appears <span class="muted">(1)</span>. Show it to everyone who's filming with you.</li>
+  <li>For people who aren't next to you, tap <strong>Send invite link</strong> <span class="muted">(2)</span> and send it in any messaging app.</li>
+</ol>
+
+<h3>To join a crew</h3>
+<ol class="steps">
+  <li>Tap the crew chip, then <strong>Scan a crew's code</strong> <span class="muted">(B or 3)</span>.</li>
+  <li>Point your phone at the other person's QR code, then tap <strong>Join</strong>.</li>
+  <li>You can also scan the code with the iPhone Camera app, or tap an invite link someone sent you.</li>
+</ol>
+
+<div class="row narrow">
+  <figure>
+    <div class="phone" role="img" aria-label="Scanning another phone's crew QR code">
+      <div class="scan">
+        <div class="other"><svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><g fill="#000"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h2v2H9zM12 4h1v3h-1zM8 6h2v1H8zM0 8h2v1H0zM3 8h3v1H3zM8 8h3v2H8zM13 8h2v1h-2zM17 8h4v1h-4zM1 10h2v2H1zM5 10h2v1H5zM11 10h3v1h-3zM16 10h2v2h-2zM19 10h2v1h-2zM8 11h2v2H8zM4 12h3v1H4zM12 12h2v2h-2zM18 12h3v1h-3zM8 14h4v1H8zM14 14h2v2h-2zM18 14h1v3h-1zM9 16h2v2H9zM12 16h1v1h-1zM15 17h2v2h-2zM19 18h2v1h-2zM8 19h3v2H8zM12 19h2v1h-2zM17 20h2v1h-2z"/></g></svg></div>
+        <div class="frame"></div>
+        <div class="msg">Point at a crew's QR code</div>
+        <div class="cancel">Cancel</div>
+      </div>
+    </div>
+    <figcaption>Scanning a friend's code</figcaption>
+  </figure>
+  <div>
+    <h3 style="margin-top:0">Sharing: Crew, Open or Off</h3>
+    <p>At the bottom of the Crew screen <span class="muted">(4)</span>:</p>
+    <ul>
+      <li><strong>Crew</strong> (normal): clips go only to people in your crew.</li>
+      <li><strong>Open</strong>: you also swap clips with anyone nearby who's set to Open. Their clips arrive blurred until you tap to show them.</li>
+      <li><strong>Off</strong>: nothing is sent or received. You can still film and edit.</li>
+    </ul>
+    <p class="muted">Anyone with your crew's code can join, so only show it to people you want to have your clips. Once a clip reaches someone's phone, it's theirs to keep.</p>
+  </div>
+</div>
+
+<!-- 3 -->
+<h2 id="shoot"><span class="n">3</span>Film</h2>
+<div class="row">
+  <figure>
+    <div class="phone" role="img" aria-label="Camera screen while recording, with the crew chip, a recording timer, a new-clip banner and the record button">
+      <svg class="scene" viewBox="0 0 90 195" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9fbf"/><stop offset=".55" stop-color="#c7d3dc"/></linearGradient>
+          <linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a68a"/><stop offset="1" stop-color="#8a7558"/></linearGradient>
+        </defs>
+        <rect width="90" height="195" fill="url(#sky)"/>
+        <path d="M0 92 Q20 80 40 88 T90 84 V195 H0Z" fill="#6f8a55"/>
+        <path d="M0 104 Q30 96 55 103 T90 100 V195 H0Z" fill="#577042"/>
+        <g fill="#3f4f30"><ellipse cx="12" cy="78" rx="10" ry="14"/><ellipse cx="74" cy="74" rx="13" ry="18"/><rect x="11" y="86" width="2" height="12"/><rect x="73" y="86" width="2" height="14"/></g>
+        <path d="M38 104 L52 104 L80 195 L5 195Z" fill="url(#path)"/>
+        <path d="M0 112 H90" stroke="#8a6f4e" stroke-width="1"/><path d="M0 118 H90" stroke="#8a6f4e" stroke-width="1"/>
+        <g stroke="#8a6f4e" stroke-width="1.4"><path d="M6 108v14M22 108v14M68 108v14M84 108v14"/></g>
+        <g transform="translate(46 118)">
+          <circle cx="0" cy="-12" r="4.2" fill="#d8b08c"/>
+          <path d="M-6 -7 Q0 -9 6 -7 L7 10 L-7 10Z" fill="#6c7a89"/>
+          <path d="M-7 -5 L-15 -16" stroke="#6c7a89" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M7 -5 L14 -17" stroke="#6c7a89" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M-4 10 L-8 30 M4 10 L9 30" stroke="#2b3550" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="chip"><i></i>Sam's crew <span>· 3 nearby</span> ⌄</div>
+      <div class="rec">● 0:23 / 1:00</div>
+      <div class="banner"><div class="av"></div><div><b>New clip from Alex</b><br><span style="opacity:.7;font-size:9.5px">Turn sideways to watch</span></div><div class="dl">↓</div></div>
+      <div class="zoom">1×</div>
+      <div class="bar"><div class="thumb"><b>12</b></div><div class="shutter"></div><div class="flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3l2-3h8l2 3h3v12H3z"/><path d="M9 12a3 3 0 0 1 5-2l1 1M15 14a3 3 0 0 1-5 2l-1-1"/></svg></div></div>
+      <span class="pin" style="left:6%;top:4%">1</span>
+      <span class="pin" style="left:50%;top:91%;box-shadow:0 0 0 3px #fff">2</span>
+      <span class="pin" style="left:6%;top:85%">3</span>
+      <span class="pin" style="left:7%;top:15%">4</span>
+    </div>
+    <figcaption>Recording, while a friend's clip arrives</figcaption>
+  </figure>
+  <div>
+    <ol class="steps">
+      <li>Check the crew chip: the green dot and "3 nearby" mean other phones are connected.</li>
+      <li>Tap the red <strong>record</strong> button to start, and again to stop. A clip can be up to a minute long; the ring fills as you go.</li>
+      <li>Your clips, and everyone else's, collect in the <strong>clip list</strong> (bottom left). The red badge is how many there are.</li>
+      <li>When a friend finishes a clip, it arrives on your phone a few seconds later, with a banner.</li>
+    </ol>
+    <ul>
+      <li><strong>Pinch</strong> to zoom; tap the zoom number to go back to 1×.</li>
+      <li>Tap the button at the bottom right to switch between the front and back cameras.</li>
+      <li>Everyone keeps filming their own angle. Short clips of the same moment from different phones make the best edits.</li>
+    </ul>
+    <div class="card tip">Clips swap for an hour after they're recorded. If someone joins late, or walks out of range, they get the last hour's clips as soon as they're back.</div>
+  </div>
+</div>
+
+<div class="row">
+  <figure>
+    <div class="shot">
+      <img src="guide/clips.jpg" width="660" height="1434" alt="Clip list showing clips from three people, each with play, save and delete buttons" loading="lazy">
+      <span class="pin" style="left:43%;top:16.3%">1</span>
+      <span class="pin" style="left:57%;top:21.6%">2</span>
+    </div>
+    <figcaption>The clip list</figcaption>
+  </figure>
+  <div>
+    <h3 style="margin-top:0">The clip list</h3>
+    <p>Tap the thumbnail at the bottom left of the camera to see every clip on your phone, newest first.</p>
+    <ul>
+      <li>Each clip shows who filmed it and when <span class="muted">(1)</span>. Clips from other phones are lined up to yours within a few milliseconds, so every angle stays in sync.</li>
+      <li>Use the buttons <span class="muted">(2)</span> to <strong>play</strong> a clip, <strong>save</strong> it to Photos on its own, or <strong>delete</strong> it from your phone.</li>
+      <li>Tap <strong>…</strong> on someone else's clip to report it or block that person.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 4 -->
+<h2 id="edit"><span class="n">4</span>Edit</h2>
+<div class="turn" role="img" aria-label="Turn your phone from portrait to landscape to open the editor">
+  <div class="p"></div><div class="arrow">↻</div><div class="l"></div>
+  <div style="max-width:420px">Turn your phone <strong>sideways</strong> to open the editor. Turn it upright again to go back to the camera.</div>
+</div>
+
+<figure style="margin-top:20px">
+  <div class="shot wide">
+    <img src="guide/editor.jpg" width="1434" height="660" alt="The editor in landscape: angle tiles along the top, play and START/END controls, a timeline of everyone's clips, and the program monitor on the right" loading="lazy">
+    <span class="pin" style="left:24%;top:4%">1</span>
+    <span class="pin" style="left:8.6%;top:56%">2</span>
+    <span class="pin" style="left:26.5%;top:39%">3</span>
+    <span class="pin" style="left:57%;top:39%">4</span>
+    <span class="pin" style="left:5%;top:66.5%">5</span>
+    <span class="pin" style="left:24%;top:92%">6</span>
+    <span class="pin" style="left:70%;top:6%">7</span>
+    <span class="pin" style="left:83%;top:84%">8</span>
+  </div>
+  <figcaption>The editor. The tiles show every angle filmed at the playhead; the tall picture on the right is your edit.</figcaption>
+</figure>
+
+<ol class="steps" style="margin-top:20px">
+  <li><strong>Angle tiles.</strong> Every phone that was filming at that moment gets a tile, labelled with who filmed it. <strong>Tap a tile to cut to that angle.</strong> The angle on screen in your edit has a red outline.</li>
+  <li><strong>Play</strong> and pause. You can also tap anywhere with two fingers.</li>
+  <li><strong>START</strong> and <strong>END</strong> mark the part you want to export. Move the playhead, then tap START or END to set it there. Tap ⊗ to clear them.</li>
+  <li><strong>Auto</strong> fills any stretch you haven't cut with whoever's filming, so there's always a picture. Turn it off to fill gaps yourself.</li>
+  <li><strong>Timeline.</strong> Each person's clips are coloured bars; the strip underneath is your edit. <strong>Drag</strong> to move the playhead. Slide <strong>two fingers</strong> to scroll, and pinch to zoom in or out. Long stretches with nothing filmed are squeezed into a striped break.</li>
+  <li><strong>Cuts.</strong> Each ▲ is a cut. Drag one to move it, or tap it and then tap the bin to delete it.</li>
+  <li><strong>Export</strong>, when you're happy (see the next step).</li>
+  <li><strong>Sound.</strong> Normally the sound comes from the angle on screen ("follows picture"). Tap a tile's speaker to keep one phone's sound instead, which is good when one phone is closest to the music or the speech. Tap this button to go back to following the picture.</li>
+</ol>
+
+<figure style="margin-top:20px">
+  <div class="shot wide">
+    <img src="guide/editor2.jpg" width="1434" height="660" alt="The editor a few seconds earlier, with the green START marker set and Piers's angle on screen with its sound" loading="lazy">
+  </div>
+  <figcaption>The coloured strip under the timeline shows which angle is on screen at each moment.</figcaption>
+</figure>
+
+<!-- 5 -->
+<h2 id="export"><span class="n">5</span>Export</h2>
+<div class="row">
+  <figure>
+    <div class="shot">
+      <img src="guide/export.jpg" width="660" height="1434" alt="Export screen: a summary of the video, the quality of each clip, an end card with credits, HEVC, and Export to Photos" loading="lazy">
+      <span class="pin" style="left:90%;top:24.5%">1</span>
+      <span class="pin" style="left:6%;top:48%">2</span>
+      <span class="pin" style="left:62%;top:67%">3</span>
+      <span class="pin" style="left:22%;top:90%">4</span>
+    </div>
+    <figcaption>The Export screen</figcaption>
+  </figure>
+  <div>
+    <ol class="steps">
+      <li>Tap <strong>Export</strong> on the editor's picture. The summary shows how long the video will be, how many clips and people are in it, and any gaps that were joined.</li>
+      <li><strong>Quality:</strong> clips you filmed are used at full quality. Other people's clips arrive as smaller previews to keep sharing quick, and are scaled up. To get everyone's angles at full quality, the person who filmed most can do the export.</li>
+      <li>Choose an <strong>end card with credits</strong> ("Shot by …") and <strong>HEVC</strong> for a smaller file.</li>
+      <li>Tap <strong>Export to Photos</strong>. When it's done, tap <strong>Share…</strong> to send it straight on.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- Tips -->
+<h2 id="tips">Tips and troubleshooting</h2>
+<h3>Clips aren't arriving</h3>
+<ul>
+  <li>Everyone needs FilmCrew <strong>open</strong>, and to be in the <strong>same crew</strong> (or all set to Open).</li>
+  <li>Check FilmCrew can use the local network: <kbd>Settings</kbd> → <kbd>FilmCrew</kbd> → <kbd>Local Network</kbd>.</li>
+  <li>Clips swap for one hour after they're recorded.</li>
+  <li>If the Crew screen says someone has an older or newer FilmCrew, update the app on both phones.</li>
+</ul>
+<h3>Filming with Android phones</h3>
+<p>Android phones need to be on the same Wi-Fi as the others. With no Wi-Fi around, one Android phone can make one: Crew screen → <strong>Start a hotspot here</strong>, and the others scan the code it shows.</p>
+<h3>Blocking and reporting</h3>
+<p>In the clip list, tap <strong>…</strong> on someone's clip and choose <strong>Block this person</strong> or <strong>Report clip…</strong>. You can also block people from the Crew screen's Nearby list. Blocked people's clips are deleted from your phone, and yours stop going to them.</p>
+
+<div class="card">More questions? See <a href="support.html">Support</a> or email <a href="mailto:filmy-gleams.2b@icloud.com">filmy-gleams.2b@icloud.com</a>.</div>
+
+<nav><a href="guide.html">Guide</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav>
+</main>
+</body>
+</html>
